@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= BASE ================= */
+@layer base {
+  :root {
+    --font-sans: 'Inter', 'Outfit', system-ui, sans-serif;
+  }
+
+  /* Fluid typography: scales between mobile and desktop */
+  html {
+    /* Refined scale: 14px at 320px -> 16px at 1440px (More professional, less "toy-like") */
+    font-size: clamp(14px, 0.25vw + 13.5px, 16px);
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#0a0a0b] dark:text-slate-50 antialiased selection:bg-primary-500/30 font-sans;
+    font-size: 1rem;
+    /* Base size scales via html clamp above */
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-black tracking-tighter text-slate-900 dark:text-white uppercase leading-tight;
+  }
+
+  h1 {
+    /* Reduced scaling: 1.75rem -> 2.75rem (Was 3.5rem) */
+    font-size: clamp(1.75rem, 3vw + 1rem, 2.75rem);
+    @apply leading-[1.2] md:leading-[1.1] text-slate-900 dark:text-white;
+  }
+
+  h2 {
+    /* Fluid scaling: 1.5rem at 320px -> 2.75rem at 1440px */
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 2.75rem);
+    @apply leading-[1.2] md:leading-[1.1];
+  }
+
+  h3 {
+    /* Fluid scaling: 1.25rem at 320px -> 2.25rem at 1440px */
+    font-size: clamp(1.25rem, 3vw + 0.5rem, 2.25rem);
+  }
+
+  h4 {
+    /* Fluid scaling: 1.1rem at 320px -> 1.75rem at 1440px */
+    font-size: clamp(1.1rem, 2vw + 0.5rem, 1.75rem);
+  }
+
+  p {
+    @apply leading-relaxed text-slate-700 dark:text-slate-300 text-sm md:text-base font-normal;
+  }
+}
+
+/* ================= COMPONENTS ================= */
+@layer components {
+
+  /* --- Buttons (Premium Enterprise Style) --- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 bg-indigo-600 rounded-xl hover:bg-indigo-700 hover:shadow-lg disabled:opacity-50 shadow-md active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-700 transition-all duration-300 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-900 dark:bg-[#111214] dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white shadow-premium active:scale-[0.98];
+  }
+
+  /* REPLACE RED WITH AMBER/INDIGO FOR WARNINGS */
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-amber-600 transition-all duration-300 bg-amber-50 border border-amber-100 rounded-2xl hover:bg-amber-100 dark:bg-amber-900/10 dark:border-amber-900/20 shadow-premium active:scale-[0.98];
+  }
+
+  /* --- Unified Card System --- */
+  .card {
+    @apply p-6 sm:p-8 md:p-10 bg-white border border-slate-200/50 shadow-premium rounded-[2rem] sm:rounded-[2.5rem] dark:bg-[#111214] dark:border-slate-800/50 transition-all duration-500;
+  }
+
+  .card-premium {
+    @apply card hover:shadow-premium-hover hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-1;
+  }
+
+  /* --- Registry Inputs --- */
+  .input-field {
+    @apply w-full px-6 py-4 text-sm font-bold transition-all duration-300 border border-slate-200/60 rounded-2xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 focus:bg-white dark:bg-[#0a0a0b] dark:border-slate-800 dark:text-white dark:focus:bg-slate-900 placeholder-slate-400;
+  }
+
+  /* --- High-Fidelity Badges --- */
+  .badge {
+    @apply inline-flex items-center px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-[0.15em] border border-transparent;
+  }
+
+  .badge-primary {
+    @apply bg-primary-50 text-primary-600 dark:bg-primary-900/20 dark:text-primary-400 border-primary-100 dark:border-primary-900/30;
+  }
+
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30;
+  }
+
+  .badge-warning {
+    @apply bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400 border-amber-100 dark:border-amber-900/30;
+  }
+
+  /* --- Layout & Dividers --- */
+  .section-divider {
+    @apply h-[1px] w-full bg-slate-100 dark:bg-slate-800 my-16;
+  }
+}
+
+/* ================= UTILITIES ================= */
+@layer utilities {
+  .text-subtle {
+    @apply text-slate-400 dark:text-slate-500 font-bold uppercase tracking-tight;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-2xl border border-white/20 shadow-2xl dark:bg-[#111214]/80 dark:border-white/5;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* ================= TOAST OVERRIDES (NO RED) ================= */
+.toast-success {
+  @apply !bg-[#0a0a0b] !text-white !border-slate-800 !rounded-2xl !shadow-2xl !font-bold !text-sm;
+}
+
+.toast-error {
+  @apply !bg-[#0a0a0b] !text-amber-500 !border-amber-900/30 !rounded-2xl !shadow-2xl !font-bold !text-sm;
+}
+
+/* ================= GLOBAL ADJUSTMENTS ================= */
+* {
+  @apply transition-colors duration-200;
+}
+
+select {
+  @apply appearance-none;
+}
