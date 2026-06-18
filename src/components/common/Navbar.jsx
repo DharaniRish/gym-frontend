@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { FiActivity, FiLogOut, FiMenu, FiMoon, FiSun, FiUser, FiX } from 'react-icons/fi';
+import { FaDumbbell } from 'react-icons/fa';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -48,8 +49,11 @@ const Navbar = () => {
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#080808]/90 py-2 font-tech shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-14 items-center justify-between gap-5">
-          <Link to={user ? '/dashboard' : '/'} className="group flex items-center">
-            <div className="border-l-2 border-primary-400 pl-4">
+          <Link to={user ? '/dashboard' : '/'} className="group flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-400/35 bg-gradient-to-br from-primary-600 to-primary-500 text-white shadow-[0_12px_30px_rgba(124,58,237,0.28)] transition-transform duration-300 group-hover:-translate-y-0.5">
+              <FaDumbbell size={18} />
+            </div>
+            <div>
               <span className="block text-xl font-black leading-none tracking-tight text-white transition-colors group-hover:text-primary-100">GYMVERSE</span>
               <span className="mt-1 block text-[10px] font-black uppercase tracking-[0.28em] text-primary-300">Elite Fitness</span>
             </div>

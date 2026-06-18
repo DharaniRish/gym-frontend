@@ -188,13 +188,13 @@ const CompanyPage = () => {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="relative mb-8 min-h-[320px] overflow-hidden rounded-[2rem] border border-primary-500/25 bg-[#181818] p-8 text-white shadow-luxury sm:p-12">
-        <img src={pageKey === 'trainers' ? trainerImage : gymImage} alt={page.label} className="absolute inset-0 h-full w-full object-cover opacity-85" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/70 to-[#080808]/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/45 via-transparent to-[#080808]/20" />
-        <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary-500/20 blur-3xl" />
-        <div className="relative max-w-3xl rounded-[1.5rem] border border-white/10 bg-[#080808]/55 p-6 backdrop-blur-sm sm:p-8">
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-600 shadow-glow">
+      <div className="relative mb-8 min-h-[420px] overflow-hidden rounded-[1.5rem] border border-primary-500/25 bg-[#080808] p-8 text-white shadow-luxury sm:p-12">
+        <img src={pageKey === 'trainers' ? trainerImage : gymImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-105 object-cover object-center opacity-35 blur-sm" />
+        <img src={pageKey === 'trainers' ? trainerImage : gymImage} alt={page.label} className="absolute inset-y-0 right-0 h-full w-full object-contain object-right opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/88 to-[#080808]/28" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/55 via-transparent to-[#080808]/15" />
+        <div className="relative flex min-h-[324px] max-w-2xl flex-col justify-center">
+          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-primary-300/30 bg-primary-600 shadow-glow">
             <Icon size={26} />
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tighter mb-4">{page.label}</h1>
