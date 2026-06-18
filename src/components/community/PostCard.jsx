@@ -32,7 +32,7 @@ const PostCard = ({ post, onUpdate }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-premium hover:shadow-2xl transition-all duration-300 font-sans group">
+    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl p-8 shadow-premium hover:shadow-2xl transition-all duration-300 font-sans group">
       <div className="flex items-start justify-between mb-8">
         <div className="flex items-center gap-5">
           <div className="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center font-black text-primary-500 text-2xl border border-primary-100 dark:border-primary-800/50 shadow-sm">
@@ -44,7 +44,7 @@ const PostCard = ({ post, onUpdate }) => {
               <span className="px-3 py-1 bg-primary-50 dark:bg-primary-900/20 text-primary-500 text-xs font-black uppercase tracking-[0.2em] rounded-lg border border-primary-100 dark:border-primary-800/50">
                 {post.type?.replace('_', ' ') || 'General Protocol'}
               </span>
-              <span className="w-1 h-1 bg-slate-300 dark:bg-slate-700 rounded-full" />
+              <span className="w-1 h-1 bg-slate-300 dark:bg-slate-600 rounded-full" />
               <span className="text-xs font-bold text-slate-400 uppercase tracking-tighter">
                 {new Date(post.createdAt).toLocaleDateString()}
               </span>
@@ -76,7 +76,7 @@ const PostCard = ({ post, onUpdate }) => {
         >
           <div className={`p-4 rounded-2xl transition-all ${liked
             ? 'bg-primary-50 dark:bg-primary-900/20 shadow-glow border border-primary-200 dark:border-primary-700'
-            : 'bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800'
+            : 'bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700'
             }`}>
             <FiHeart size={20} className={liked ? 'fill-current' : ''} />
           </div>
@@ -84,7 +84,7 @@ const PostCard = ({ post, onUpdate }) => {
         </button>
 
         <button className="flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em] text-slate-400 hover:text-secondary-500 transition-all">
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 group-hover:border-secondary-500/30">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 group-hover:border-secondary-500/30">
             <FiMessageSquare size={20} />
           </div>
           <span>{post.comments?.length || 0} Neural Links</span>

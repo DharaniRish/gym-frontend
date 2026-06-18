@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import api, { BASE_URL } from '../../utils/api';
 import { toast } from 'react-hot-toast';
-import { FiVideo, FiUpload, FiTrash2, FiPlay, FiInfo, FiYoutube } from 'react-icons/fi';
+import { FiVideo, FiUpload, FiTrash2, FiPlay, FiYoutube } from 'react-icons/fi';
 
 const MediaManager = () => {
     const [uploadMode, setUploadMode] = useState('url'); // 'url' or 'upload'
@@ -83,12 +83,11 @@ const MediaManager = () => {
         <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
             <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-100 dark:border-slate-800 pb-12 gap-10">
                 <div>
-                    <h2 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Content <span className="text-primary-500">Forge.</span></h2>
-                    <p className="text-base font-bold text-slate-500 uppercase tracking-widest mt-4 leading-relaxed">Neural exercise synthesis & system-wide asset repository.</p>
+                    <h2 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Exercise <span className="text-primary-500">Library.</span></h2>
+                    <p className="text-base font-bold text-slate-500 uppercase tracking-widest mt-4 leading-relaxed">Upload coaching videos, movement notes, and member-ready exercise guides.</p>
                 </div>
                 <div className="flex items-center gap-5 text-xs font-black uppercase tracking-[0.2em] text-slate-400 bg-slate-50 dark:bg-slate-900/50 px-8 py-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-inner">
-                    <FiInfo className="w-5 h-5 text-primary-500" />
-                    <span>Format Support: MP4, WebM, Neural-Stream</span>
+                    <span>Format Support: MP4, WebM, YouTube</span>
                 </div>
             </div>
 
@@ -100,16 +99,16 @@ const MediaManager = () => {
                             <div className="p-3 bg-primary-50 dark:bg-primary-900/20 rounded-xl text-primary-500 shadow-sm">
                                 <FiUpload size={20} />
                             </div>
-                            Asset Ingestion
+                            Add Exercise
                         </h3>
 
                         <form onSubmit={handleSubmit} className="space-y-8">
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4 italic">Protocol Identity</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4 italic">Exercise Name</label>
                                 <input
                                     type="text"
                                     required
-                                    placeholder="SYNCHRONIZE PROTOCOL NAME..."
+                                    placeholder="Bench press tutorial"
                                     className="input-field py-4"
                                     value={formData.name}
                                     onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -117,21 +116,21 @@ const MediaManager = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-5 italic">Transmission Ingest Mode</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-5 italic">Video Source</label>
                                 <div className="grid grid-cols-2 gap-4 mb-5">
                                     <button
                                         type="button"
                                         onClick={() => setUploadMode('url')}
                                         className={`flex items-center justify-center gap-3 py-4 text-xs font-black uppercase tracking-widest rounded-2xl transition-all border ${uploadMode === 'url' ? 'bg-primary-50 border-primary-200 text-primary-600 dark:bg-primary-900/20 dark:border-primary-800/50 shadow-glow' : 'border-slate-100 dark:border-slate-800 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}
                                     >
-                                        <FiYoutube size={18} /> Stream
+                                        <FiYoutube size={18} /> URL
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setUploadMode('upload')}
                                         className={`flex items-center justify-center gap-3 py-4 text-xs font-black uppercase tracking-widest rounded-2xl transition-all border ${uploadMode === 'upload' ? 'bg-primary-50 border-primary-200 text-primary-600 dark:bg-primary-900/20 dark:border-primary-800/50 shadow-glow' : 'border-slate-100 dark:border-slate-800 text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}
                                     >
-                                        <FiUpload size={18} /> Binary
+                                        <FiUpload size={18} /> Upload
                                     </button>
                                 </div>
 
@@ -139,7 +138,7 @@ const MediaManager = () => {
                                     <input
                                         type="url"
                                         required={uploadMode === 'url'}
-                                        placeholder="https://content.cdn/raw-stream"
+                                        placeholder="https://youtube.com/watch..."
                                         className="input-field"
                                         value={formData.videoUrl}
                                         onChange={e => setFormData({ ...formData, videoUrl: e.target.value })}
@@ -216,7 +215,7 @@ const MediaManager = () => {
                                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                                 ) : (
                                     <>
-                                        <FiUpload size={18} /> Commit to Forge
+                                        <FiUpload size={18} /> Save Exercise
                                     </>
                                 )}
                             </button>

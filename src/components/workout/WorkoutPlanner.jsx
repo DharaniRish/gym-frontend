@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import api from '../../utils/api';
 import { toast } from 'react-hot-toast';
 import { FITNESS_GOAL_LABELS } from '../../utils/constants';
 import WorkoutCard from './WorkoutCard';
 import { FiActivity, FiUser, FiCalendar, FiArrowRight, FiTarget, FiZap, FiTrendingUp } from 'react-icons/fi';
 
-const WorkoutPlanner = () => {
+const WorkoutPlanner = ({ initialGoal = 'fat_loss' }) => {
   const [formData, setFormData] = useState({
-    goal: 'fat_loss',
+    goal: initialGoal,
     daysPerWeek: 3,
     height: '',
     weight: '',
@@ -16,6 +16,11 @@ const WorkoutPlanner = () => {
   });
   const [workout, setWorkout] = useState(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setFormData((current) => ({ ...current, goal: initialGoal }));
+    setWorkout(null);
+  }, [initialGoal]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -55,7 +60,7 @@ const WorkoutPlanner = () => {
       {!workout ? (
         <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-xl shadow-slate-200/50 dark:shadow-none">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">AI Workout Generator</h2>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">Workout Plan Generator</h2>
             <p className="text-slate-500 max-w-lg mx-auto">
               Create a personalized training program tailored to your unique physiology and goals.
             </p>
@@ -79,7 +84,10 @@ const WorkoutPlanner = () => {
                     <g.icon className={`w-6 h-6 ${formData.goal === g.id ? 'text-blue-400 dark:text-blue-600' : ''}`} />
                     <div>
                       <h3 className="font-bold text-sm">{g.label}</h3>
-                      <p className="text-xs opacity-70 mt-1">{g.desc}</p>
+                      <p className={`text-xs mt-1 font-semibold ${formData.goal === g.id
+                        ? 'text-slate-200 dark:text-slate-700'
+                        : 'text-slate-500 dark:text-slate-300'
+                        }`}>{g.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -166,7 +174,7 @@ const WorkoutPlanner = () => {
                 <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800 rounded-xl p-4 flex gap-4 items-start">
                   <FiTarget className="text-blue-600 mt-1 flex-shrink-0" />
                   <div>
-                    <h4 className="text-sm font-bold text-blue-900 dark:text-blue-100">AI Plan Preview</h4>
+                    <h4 className="text-sm font-bold text-blue-900 dark:text-blue-100">Plan Preview</h4>
                     <p className="text-xs text-blue-700 dark:text-blue-300 mt-1 leading-relaxed">
                       Based on your goal of <span className="font-bold">{FITNESS_GOAL_LABELS[formData.goal]}</span>, we'll design a {formData.daysPerWeek}-day split focusing on progressive overload and recovery.
                     </p>
@@ -202,7 +210,7 @@ const WorkoutPlanner = () => {
             onClick={() => setWorkout(null)}
             className="text-sm font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center gap-2 transition-colors"
           >
-            ← Create New Plan
+            Back to Planner
           </button>
           <WorkoutCard workout={workout} />
         </div>

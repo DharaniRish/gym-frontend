@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -16,6 +17,8 @@ import Community from "./pages/Community";
 import Profile from "./pages/Profile";
 import ExerciseLibrary from "./pages/ExerciseLibrary";
 import ExerciseDetail from "./pages/ExerciseDetail";
+import SupportPage from "./pages/SupportPage";
+import CompanyPage from "./pages/CompanyPage";
 import MemberPlans from "./components/dashboard/MemberPlans";
 
 // Components
@@ -37,6 +40,16 @@ const PrivateRoute = ({ children }) => {
   return user ? children : <Navigate to="/login" replace />;
 };
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 
 const AppRoutes = () => {
   const { user, loading } = useAuth();
@@ -50,6 +63,24 @@ const AppRoutes = () => {
       <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login />} />
       <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/support/:slug" element={<SupportPage />} />
+      <Route path="/help-center" element={<SupportPage />} />
+      <Route path="/privacy-policy" element={<SupportPage />} />
+      <Route path="/privacy" element={<SupportPage />} />
+      <Route path="/terms-and-conditions" element={<SupportPage />} />
+      <Route path="/terms-and-condition" element={<SupportPage />} />
+      <Route path="/terms-of-service" element={<SupportPage />} />
+      <Route path="/cancellation" element={<SupportPage />} />
+      <Route path="/cancellation-policy" element={<SupportPage />} />
+      <Route path="/report-issue" element={<SupportPage />} />
+      <Route path="/company/:slug" element={<CompanyPage />} />
+      <Route path="/about" element={<CompanyPage />} />
+      <Route path="/about-gymverse" element={<CompanyPage />} />
+      <Route path="/trainers" element={<CompanyPage />} />
+      <Route path="/careers" element={<CompanyPage />} />
+      <Route path="/success-stories" element={<CompanyPage />} />
+      <Route path="/contact" element={<CompanyPage />} />
+      <Route path="/contact-us" element={<CompanyPage />} />
 
       <Route
         path="/dashboard"
@@ -143,6 +174,7 @@ function App() {
         <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ErrorBoundary>
             <Layout>
+              <ScrollToTop />
               <AppRoutes />
             </Layout>
             <Toaster
@@ -170,7 +202,7 @@ function App() {
                 },
                 error: {
                   iconTheme: {
-                    primary: '#f59e0b',
+                    primary: '#8b5cf6',
                     secondary: '#fff',
                   },
                   style: {

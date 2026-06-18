@@ -25,11 +25,11 @@ const ForgotPassword = () => {
 
   if (sent) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-slate-950 dark:to-slate-900 py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8">
           <div className="card text-center">
-            <h2 className="text-2xl font-bold mb-4">Check Your Email</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <h2 className="text-2xl font-black text-slate-900 dark:text-white mb-4 uppercase tracking-tight">Check Your Email</h2>
+            <p className="text-slate-600 dark:text-slate-400 font-semibold mb-6">
               We've sent a password reset link to {email}
             </p>
             <Link to="/login" className="btn-primary inline-block">
@@ -42,15 +42,15 @@ const ForgotPassword = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-slate-950 dark:to-slate-900 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center">
-          <h2 className="text-4xl font-bold gradient-text">Reset Password</h2>
-          <p className="mt-2 text-gray-600 dark:text-gray-400">Enter your email to receive a reset link</p>
+          <h2 className="text-4xl font-black text-slate-900 dark:text-white uppercase tracking-tight">Reset Password</h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-400 font-semibold">Enter your email to receive a reset link</p>
         </div>
         <form className="mt-8 space-y-6 card" onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor="email" className="block text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">
               Email
             </label>
             <input
@@ -74,7 +74,7 @@ const ForgotPassword = () => {
           </button>
 
           <div className="text-center text-sm">
-            <Link to="/login" className="text-primary-600 hover:text-primary-700 font-medium">
+            <Link to="/login" className="text-primary-600 hover:text-primary-700 font-black uppercase tracking-widest">
               Back to Login
             </Link>
           </div>
@@ -85,9 +85,3 @@ const ForgotPassword = () => {
 };
 
 export default ForgotPassword;
-
-
-
-
-
-

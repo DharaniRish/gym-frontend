@@ -17,7 +17,7 @@ const ChatWindow = ({ onClose }) => {
     // loadHistory(); // Start fresh every time
     setMessages([{
       role: 'assistant',
-      content: "Hello! I'm your AI fitness trainer. How can I help you today? I can assist with workouts, diet plans, motivation, and answer any fitness questions!",
+      content: "Hello! I'm your fitness trainer. How can I help you today? I can assist with workouts, diet plans, motivation, and answer any fitness questions!",
       timestamp: new Date(),
     }]);
     setLoadingHistory(false);
@@ -40,7 +40,7 @@ const ChatWindow = ({ onClose }) => {
         // Add welcome message
         setMessages([{
           role: 'assistant',
-          content: "Hello! I'm your AI fitness trainer. How can I help you today? I can assist with workouts, diet plans, motivation, and answer any fitness questions!",
+          content: "Hello! I'm your fitness trainer. How can I help you today? I can assist with workouts, diet plans, motivation, and answer any fitness questions!",
           timestamp: new Date(),
         }]);
       }
@@ -48,7 +48,7 @@ const ChatWindow = ({ onClose }) => {
       console.error('Failed to load chat history:', error);
       setMessages([{
         role: 'assistant',
-        content: "Hello! I'm your AI fitness trainer. How can I help you today?",
+        content: "Hello! I'm your fitness trainer. How can I help you today?",
         timestamp: new Date(),
       }]);
     } finally {
@@ -109,7 +109,7 @@ const ChatWindow = ({ onClose }) => {
       {/* Header */}
       <div className="bg-primary-600 text-white p-4 rounded-t-lg flex justify-between items-center">
         <div>
-          <h3 className="font-semibold">AI Fitness Trainer</h3>
+          <h3 className="font-semibold">Fitness Trainer</h3>
           <p className="text-xs text-primary-100">Always here to help</p>
         </div>
         <button

@@ -27,14 +27,13 @@ export default {
     },
     extend: {
       colors: {
-        // 2030 Premium Palette: Deep Navy & Electric Violet
         primary: {
           50: '#f5f3ff',
           100: '#ede9fe',
           200: '#ddd6fe',
           300: '#c4b5fd',
           400: '#a78bfa',
-          500: '#8b5cf6', // Electric Violet
+          500: '#8b5cf6',
           600: '#7c3aed',
           700: '#6d28d9',
           800: '#5b21b6',
@@ -42,33 +41,35 @@ export default {
           950: '#2e1065',
         },
         secondary: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6', // Teal/Cyan fusion
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-          950: '#042f2e',
+          50: '#eef2ff',
+          100: '#e0e7ff',
+          200: '#c7d2fe',
+          300: '#a5b4fc',
+          400: '#818cf8',
+          500: '#6366f1',
+          600: '#4f46e5',
+          700: '#4338ca',
+          800: '#3730a3',
+          900: '#312e81',
+          950: '#1e1b4b',
         },
-        // Accent Colors (No Red)
         accent: {
-          success: '#10b981', // Emerald
-          warning: '#f59e0b', // Amber
+          success: '#a78bfa',
+          warning: '#8b5cf6',
           info: '#3b82f6',    // Blue
-          background: '#0f172a', // Deep Slate
+          background: '#080808',
         },
         slate: {
+          800: '#181818',
           850: '#151f32',
-          900: '#0f172a',
-          950: '#020617',
+          900: '#111111',
+          950: '#080808',
         }
       },
       fontFamily: {
         sans: ['"Inter"', '"Outfit"', 'system-ui', 'sans-serif'],
+        tech: ['"Inter"', '"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        hero: ['"Times New Roman"', 'Times', 'serif'],
       },
       fontSize: {
         'xs': ['0.875rem', { lineHeight: '1.25rem' }],   // Increased from 0.75rem
@@ -80,6 +81,11 @@ export default {
         '3xl': ['2.25rem', { lineHeight: '2.5rem' }],
         '4xl': ['3rem', { lineHeight: '1' }],
         '5xl': ['3.75rem', { lineHeight: '1' }],
+      },
+      maxWidth: {
+        '5xl': '86rem',
+        '6xl': '96rem',
+        '7xl': '106rem',
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
@@ -108,7 +114,10 @@ export default {
       boxShadow: {
         'premium': '0 20px 50px rgba(0, 0, 0, 0.05)',
         'premium-hover': '0 30px 60px rgba(0, 0, 0, 0.1)',
-        'glow': '0 0 20px rgba(139, 92, 246, 0.3)',
+        'glow': '0 0 28px rgba(139, 92, 246, 0.40)',
+        'lime-glow': '0 0 22px rgba(167, 139, 250, 0.28)',
+        'luxury': '0 24px 80px rgba(0, 0, 0, 0.35)',
+        'glass': '0 20px 70px rgba(0, 0, 0, 0.28)',
       }
     },
   },

@@ -15,7 +15,7 @@ const ExerciseDetail = () => {
     const [timer, setTimer] = useState(0);
     const [isTimerRunning, setIsTimerRunning] = useState(false);
     const [showFeedback, setShowFeedback] = useState(false);
-    const [activeTab, setActiveTab] = useState('guide'); // guide, ai
+    const [activeTab, setActiveTab] = useState('guide');
 
     useEffect(() => {
         const fetchExercise = async () => {
@@ -64,7 +64,7 @@ const ExerciseDetail = () => {
     const videoSrc = isLocalVideo ? `${BASE_URL}${exercise.videoUrl}` : exercise.videoUrl;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0b]">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
@@ -88,7 +88,7 @@ const ExerciseDetail = () => {
                             )}
                         </div>
 
-                        <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 sm:p-8">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                                 <div>
                                     <h1 className="text-4xl font-black text-slate-900 dark:text-white mb-3 uppercase tracking-tighter">{exercise.name}</h1>
@@ -102,7 +102,7 @@ const ExerciseDetail = () => {
                                         </span>
                                     </div>
                                 </div>
-                                <div className="flex p-1.5 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+                                <div className="flex p-1.5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-700">
                                     <button
                                         onClick={() => setActiveTab('guide')}
                                         className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'guide' ? 'bg-white dark:bg-slate-800 shadow-sm text-primary-600 dark:text-primary-400' : 'text-slate-400 hover:text-slate-600'}`}
@@ -113,7 +113,7 @@ const ExerciseDetail = () => {
                                         onClick={() => setActiveTab('ai')}
                                         className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'ai' ? 'bg-white dark:bg-slate-800 shadow-sm text-primary-600 dark:text-primary-400' : 'text-slate-400 hover:text-slate-600'}`}
                                     >
-                                        AI Coach
+                                        Form Coach
                                     </button>
                                 </div>
                             </div>
@@ -128,7 +128,7 @@ const ExerciseDetail = () => {
                                         <ol className="space-y-6 pl-6 border-l-2 border-slate-100 dark:border-slate-800 ml-5">
                                             {exercise.steps.map((step, i) => (
                                                 <li key={i} className="text-sm font-bold text-slate-600 dark:text-slate-300 pl-6 relative leading-relaxed uppercase tracking-wide">
-                                                    <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-primary-500 border-4 border-white dark:border-[#111214]"></span>
+                                                    <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-primary-500 border-4 border-white dark:border-slate-900"></span>
                                                     {step}
                                                 </li>
                                             ))}
@@ -166,7 +166,7 @@ const ExerciseDetail = () => {
 
                     {/* Right Column: Timer & Stats */}
                     <div className="lg:col-span-1 space-y-6">
-                        <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-[2.5rem] p-8 sm:p-10 sticky top-12 shadow-premium">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[2.5rem] p-8 sm:p-10 sticky top-12 shadow-premium">
                             <div className="text-center mb-10">
                                 <div className="text-xs font-black uppercase tracking-[0.3em] text-slate-400 mb-4">Workout Timer</div>
                                 <div className="text-7xl font-black text-slate-900 dark:text-white font-mono tracking-tighter tabular-nums mb-2">
@@ -205,7 +205,7 @@ const ExerciseDetail = () => {
                                 </button>
                             )}
 
-                            <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                            <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-700">
                                 <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-4 flex items-center gap-2">
                                     <FiInfo className="text-blue-500" /> Pro Tip
                                 </h4>

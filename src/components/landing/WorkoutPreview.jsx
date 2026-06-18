@@ -2,35 +2,31 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import VideoModal from './VideoModal';
-import SafeImage from '../common/SafeImage';
-import { FiClock, FiActivity, FiArrowRight, FiPlayCircle } from 'react-icons/fi';
+import { FiClock, FiArrowRight, FiPlayCircle } from 'react-icons/fi';
 
 const workouts = [
     {
         id: "hiit-intensity",
-        title: "Metabolic Conditioning",
+        title: "Full Body Starter",
         level: "Advanced",
         time: "20 min",
-        image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop",
         videoId: "ml6cT4AZdqI",
         tag: "High Intensity"
     },
     {
         id: "yoga-flow",
-        title: "Mobility & Recovery",
+        title: "Squat Technique",
         level: "Beginner",
         time: "30 min",
-        image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop",
-        videoId: "sTANio_2E0Q",
-        tag: "Restorative"
+        videoId: "YaXPRqUwItQ",
+        tag: "Leg Training"
     },
     {
         id: "strength-master",
-        title: "Hypertrophy Basics",
+        title: "Push Up Mastery",
         level: "Intermediate",
         time: "45 min",
-        image: "https://images.unsplash.com/photo-1581009146145-b5ef03a7403f?q=80&w=800&auto=format&fit=crop",
-        videoId: "66YidY0pIn4",
+        videoId: "IODxDxX7oi4",
         tag: "Strength"
     }
 ];
@@ -45,20 +41,20 @@ const WorkoutPreview = () => {
     };
 
     return (
-        <section className="py-24 bg-white dark:bg-[#0a0a0b] border-y border-slate-100 dark:border-slate-900/50">
+        <section className="py-24 bg-[#080808] border-y border-primary-500/20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-12 sm:mb-16 gap-8 px-4 sm:px-0">
                     <div className="max-w-2xl">
-                        <h2 className="mb-4 font-black">Curated Protocols.</h2>
+                        <h2 className="mb-4 font-black">Training Videos.</h2>
                         <p className="text-slate-500 dark:text-slate-400">
-                            Explore a selection of our most effective training modules, engineered for specific metabolic responses and goal-oriented results.
+                            Watch practical gym training sessions for strength, conditioning, and beginner-friendly technique.
                         </p>
                     </div>
                     <button
                         onClick={handleViewAll}
                         className="group text-[10px] sm:text-xs font-black text-slate-900 dark:text-white flex items-center gap-3 transition-all uppercase tracking-[0.2em] border-b-2 border-slate-900 dark:border-white pb-1 hover:gap-5"
                     >
-                        Archive Repository <FiArrowRight />
+                        View Exercise Library <FiArrowRight />
                     </button>
                 </div>
 
@@ -66,20 +62,16 @@ const WorkoutPreview = () => {
                     {workouts.map((workout, index) => (
                         <div
                             key={index}
-                            className="group relative bg-white dark:bg-[#111214] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-premium transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
+                            className="group relative bg-white/5 rounded-3xl overflow-hidden border border-white/10 shadow-premium transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-primary-500/50"
                         >
-                            <div className="aspect-[16/10] overflow-hidden relative">
-                                <SafeImage
-                                    src={workout.image}
-                                    alt={workout.title}
-                                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            <div className="aspect-[16/10] overflow-hidden relative bg-primary-950">
+                                <iframe
+                                    className="h-full w-full"
+                                    src={`https://www.youtube-nocookie.com/embed/${workout.videoId}?modestbranding=1&rel=0`}
+                                    title={workout.title}
+                                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent opacity-60"></div>
-                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white scale-0 group-hover:scale-100 transition-transform duration-500">
-                                        <FiPlayCircle size={24} />
-                                    </div>
-                                </div>
                                 <div className="absolute bottom-5 left-5">
                                     <span className="badge bg-white/10 backdrop-blur-md border-white/20 text-white">
                                         <FiClock className="mr-1.5" /> {workout.time}
@@ -90,7 +82,7 @@ const WorkoutPreview = () => {
                             <div className="p-8">
                                 <div className="flex justify-between items-start mb-6">
                                     <div>
-                                        <p className="text-xs font-black text-indigo-500 uppercase tracking-widest mb-2">{workout.tag}</p>
+                                        <p className="text-xs font-black text-primary-300 uppercase tracking-widest mb-2">{workout.tag}</p>
                                         <h3 className="text-xl font-black text-slate-900 dark:text-white leading-tight">{workout.title}</h3>
                                     </div>
                                 </div>
@@ -101,7 +93,7 @@ const WorkoutPreview = () => {
                                         onClick={() => setSelectedVideo(workout)}
                                         className="text-xs font-black text-slate-900 dark:text-white hover:text-indigo-600 transition-colors flex items-center gap-2"
                                     >
-                                        INITIALIZE <FiArrowRight />
+                                        Open Video <FiPlayCircle />
                                     </button>
                                 </div>
                             </div>

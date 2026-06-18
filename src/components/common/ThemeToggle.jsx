@@ -1,16 +1,16 @@
 import { useTheme } from '../../context/ThemeContext';
-import { FiSun, FiMoon } from 'react-icons/fi';
 
 const ThemeToggle = () => {
   const { darkMode, toggleTheme } = useTheme();
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      className="rounded-md px-3 py-2 text-xs font-bold uppercase tracking-wide text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
       aria-label="Toggle theme"
     >
-      {darkMode ? <FiSun size={20} /> : <FiMoon size={20} />}
+      {darkMode ? 'Light' : 'Dark'}
     </button>
   );
 };

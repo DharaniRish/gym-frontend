@@ -52,11 +52,11 @@ const Badges = () => {
             key={index}
             className={`relative group p-8 rounded-3xl border transition-all duration-500 ${badge.earned
               ? 'bg-white dark:bg-[#111214] border-indigo-200 dark:border-indigo-900/40 shadow-premium hover:shadow-2xl'
-              : 'bg-slate-50/50 dark:bg-slate-900/20 border-slate-100 dark:border-slate-800 opacity-60 grayscale'
+              : 'bg-white dark:bg-[#111214] border-slate-200 dark:border-slate-800 shadow-sm'
               }`}
           >
             <div className="flex items-start justify-between mb-8">
-              <div className={`p-4 rounded-2xl ${badge.earned ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'}`}>
+              <div className={`p-4 rounded-2xl ${badge.earned ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300'}`}>
                 {badge.earned ? <FiAward size={24} /> : <FiLock size={24} />}
               </div>
               {badge.earned && (
@@ -64,10 +64,10 @@ const Badges = () => {
               )}
             </div>
 
-            <h3 className={`text-lg font-black uppercase tracking-tight mb-2 ${badge.earned ? 'text-slate-900 dark:text-white' : 'text-slate-500'}`}>
+            <h3 className={`text-lg font-black uppercase tracking-tight mb-2 ${badge.earned ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-200'}`}>
               {badge.name}
             </h3>
-            <p className="text-xs font-bold text-slate-400 leading-relaxed">
+            <p className={`text-xs font-bold leading-relaxed ${badge.earned ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>
               {badge.description}
             </p>
 

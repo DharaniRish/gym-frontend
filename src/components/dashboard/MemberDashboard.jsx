@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { FiTrendingUp, FiActivity, FiAward, FiTarget, FiZap, FiCheckCircle, FiChevronRight } from 'react-icons/fi';
-import Chatbot from '../chatbot/Chatbot';
+import { FiTrendingUp, FiCheckCircle, FiChevronRight, FiClock, FiCalendar } from 'react-icons/fi';
+import { FaAppleAlt, FaChartLine, FaDumbbell, FaFireAlt, FaMedal, FaUserAlt, FaVideo } from 'react-icons/fa';
 import { toast } from 'react-hot-toast';
 import Loading from '../common/Loading';
+import heroImage from '../../assets/gym-hero.png';
 
 const MemberDashboard = () => {
   const { user } = useAuth();
@@ -21,208 +23,273 @@ const MemberDashboard = () => {
       const response = await api.get('/users/stats');
       setStats(response.data);
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Failed to initialize session');
+      toast.error(error.response?.data?.message || 'Failed to load your dashboard');
     } finally {
       setLoading(false);
     }
   };
 
-  if (loading) {
-    return <Loading size="lg" />;
-  }
+  if (loading) return <Loading size="lg" />;
 
   const chartData = [
-    { name: 'MON', val: stats?.totalCaloriesBurned ? Math.round(stats.totalCaloriesBurned * 0.8) : 0 },
-    { name: 'TUE', val: stats?.totalCaloriesBurned ? Math.round(stats.totalCaloriesBurned * 0.9) : 0 },
-    { name: 'WED', val: stats?.totalCaloriesBurned || 0 },
-    { name: 'THU', val: 0 },
-    { name: 'FRI', val: 0 },
-    { name: 'SAT', val: 0 },
-    { name: 'SUN', val: 0 },
+    { name: 'MON', val: stats?.totalCaloriesBurned ? Math.round(stats.totalCaloriesBurned * 0.8) : 120 },
+    { name: 'TUE', val: stats?.totalCaloriesBurned ? Math.round(stats.totalCaloriesBurned * 0.9) : 180 },
+    { name: 'WED', val: stats?.totalCaloriesBurned || 240 },
+    { name: 'THU', val: 160 },
+    { name: 'FRI', val: 220 },
+    { name: 'SAT', val: 90 },
+    { name: 'SUN', val: 140 },
+  ];
+
+  const quickActions = [
+    { label: 'Start Workout', desc: 'Build or open your training plan', path: '/workouts', icon: FaDumbbell },
+    { label: 'Diet Plan', desc: 'Meals, calories, snacks, and timing', path: '/diet', icon: FaAppleAlt },
+    { label: 'Exercise Videos', desc: 'Learn form with guided videos', path: '/exercises', icon: FaVideo },
+    { label: 'My Profile', desc: 'Update goals and body details', path: '/profile', icon: FaUserAlt },
+  ];
+
+  const todayPlan = [
+    {
+      time: '07:30 AM',
+      title: 'Protein Breakfast',
+      detail: 'Oats, yogurt, fruit',
+      category: 'Morning fuel',
+      visual: '🥣',
+      color: 'from-amber-50 to-orange-50 border-amber-100 text-amber-700',
+    },
+    {
+      time: '06:00 PM',
+      title: 'Push Strength',
+      detail: 'Chest, shoulders, triceps',
+      category: 'Workout session',
+      visual: '🏋️',
+      color: 'from-emerald-50 to-lime-50 border-emerald-100 text-emerald-700',
+    },
+    {
+      time: '08:30 PM',
+      title: 'Recovery Dinner',
+      detail: 'Lean protein and carbs',
+      category: 'Recovery meal',
+      visual: '🥗',
+      color: 'from-lime-50 to-green-50 border-lime-100 text-lime-700',
+    },
+  ];
+
+  const weeklySplit = [
+    { day: 'Mon', focus: 'Push', active: true },
+    { day: 'Tue', focus: 'Cardio', active: false },
+    { day: 'Wed', focus: 'Pull', active: true },
+    { day: 'Thu', focus: 'Mobility', active: false },
+    { day: 'Fri', focus: 'Legs', active: true },
+    { day: 'Sat', focus: 'Core', active: false },
+    { day: 'Sun', focus: 'Rest', active: false },
   ];
 
   const StatCard = ({ title, value, subtext, icon: Icon, accentColor }) => (
-    <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-[2rem] p-6 sm:p-10 shadow-premium hover:shadow-premium-hover hover:-translate-y-1 transition-all duration-300 group">
-      <div className="flex justify-between items-start">
+    <div className="premium-card premium-card-hover p-6 group">
+      <div className="flex justify-between items-start gap-4">
         <div>
-          <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4">{title}</p>
-          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tighter mb-3">{value}</h3>
-          {subtext && <p className="text-xs font-bold text-primary-500/80 uppercase tracking-widest">{subtext}</p>}
+          <p className="font-tech text-[11px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.24em] mb-3">{title}</p>
+          <h3 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight mb-2">{value}</h3>
+          <p className="font-tech text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em]">{subtext}</p>
         </div>
-        <div className={`p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 transition-all group-hover:scale-110 shadow-sm ${accentColor}`}>
-          <Icon size={24} />
+        <div className={`p-4 rounded-2xl bg-gradient-to-br from-white to-primary-50 border border-primary-100 transition-all group-hover:scale-110 group-hover:shadow-glow shadow-sm dark:from-slate-800 dark:to-slate-900 dark:border-slate-700 ${accentColor}`}>
+          <Icon size={23} />
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in">
-      {/* Dynamic Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-10 border-b border-slate-100 dark:border-slate-800/50 pb-16">
-        <div>
-          <div className="inline-flex items-center gap-3 px-5 py-2.5 bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 text-xs font-black uppercase tracking-[0.2em] rounded-full mb-8 shadow-glow border border-primary-100 dark:border-primary-800/50">
-            <FiZap className="animate-pulse" /> Performance Matrix Synchronized
-          </div>
-          <h1 className="text-slate-900 dark:text-white uppercase tracking-tighter">Command <span className="text-primary-500">Center.</span></h1>
-          <p className="text-base font-bold text-slate-500 dark:text-slate-400 mt-6 max-w-2xl leading-relaxed uppercase tracking-widest">
-            {stats?.attendanceStreak > 0
-              ? `Operational efficiency optimized | ${stats.attendanceStreak}-Cycle continuous synchronization.`
-              : "Neural link established. Awaiting protocol activation from dispatch."}
-          </p>
-        </div>
-        <div className="flex gap-6 sm:gap-12">
-          <div className="text-right">
-            <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-3">Global Ranking</p>
-            <p className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tighter tabular-nums text-primary-500">#1,204</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Metrics Engine */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-        <StatCard
-          title="Metric Score"
-          value={stats?.fitnessScore || 84}
-          subtext="OPTIMIZED"
-          icon={FiActivity}
-          accentColor="text-primary-500"
-        />
-        <StatCard
-          title="Reward Points"
-          value={stats?.totalPoints || 0}
-          subtext="LEVEL 04"
-          icon={FiAward}
-          accentColor="text-amber-500"
-        />
-        <StatCard
-          title="Current Streak"
-          value={`${stats?.attendanceStreak || 0}d`}
-          subtext="STABLE"
-          icon={FiZap}
-          accentColor="text-secondary-500"
-        />
-        <StatCard
-          title="System Level"
-          value={stats?.level || 1}
-          subtext="ELITE TIER"
-          icon={FiTarget}
-          accentColor="text-primary-400"
-        />
-      </div>
-
-      {/* Analytics Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-12">
-        <div className="lg:col-span-2 bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-premium">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">Metabolic Activity</h3>
-              <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Caloric Burn History</p>
+    <div className="ambient-dashboard mx-auto max-w-7xl px-4 py-12 font-tech animate-fade-in sm:px-6 lg:px-8">
+      <section className="relative mb-12 overflow-hidden rounded-[2.5rem] border border-primary-500/25 bg-[#181818] shadow-luxury">
+        <img src={heroImage} alt="Member workout training session" className="absolute inset-y-0 right-0 hidden h-full w-[58%] object-cover opacity-70 lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/90 to-[#080808]/40" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_14%,rgba(139,92,246,0.20),transparent_24rem),radial-gradient(circle_at_82%_82%,rgba(99,102,241,0.12),transparent_22rem)]" />
+        <div className="relative grid lg:grid-cols-[1.05fr_0.95fr] gap-10 p-7 sm:p-12 lg:p-14 min-h-[430px] items-end">
+          <div>
+            <div className="inline-flex items-center px-4 py-2 bg-white/90 text-primary-600 text-[11px] font-black uppercase tracking-[0.24em] rounded-full mb-7 border border-primary-100 backdrop-blur dark:bg-slate-800/50 dark:text-primary-300 dark:border-slate-700">
+              Member Dashboard
             </div>
-            <select className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-black uppercase tracking-widest px-4 py-2 rounded-xl focus:outline-none">
-              <option>WEEKLY VIEW</option>
-              <option>MONTHLY VIEW</option>
-            </select>
+            <h1 className="hero-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-950 dark:text-white mb-6 leading-[0.98]">
+              Welcome back, <span className="text-primary-600 dark:text-violet-300">{user?.name?.split(' ')[0] || 'Athlete'}.</span>
+            </h1>
+            <p className="max-w-2xl text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-200 leading-relaxed tracking-normal">
+              Your workouts, nutrition, progress, and coaching support are ready. Pick your next action and keep the momentum moving.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
+              <Link to="/workouts" className="btn-primary rounded-2xl px-7 py-4 shadow-glow">Start Training <FiChevronRight /></Link>
+              <Link to="/diet" className="btn-secondary rounded-2xl px-7 py-4">View Diet Plan</Link>
+            </div>
           </div>
-          <div className="h-[350px] w-full">
+
+          <div className="grid grid-cols-2 gap-4 self-end lg:pl-6">
+            <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 shadow-xl backdrop-blur-2xl">
+              <p className="text-[10px] font-black uppercase tracking-widest text-primary-200 mb-2">Streak</p>
+              <p className="text-3xl font-black text-slate-950 dark:text-white">{stats?.attendanceStreak || 0}<span className="text-sm ml-1 text-slate-500 dark:text-slate-200">days</span></p>
+            </div>
+            <div className="rounded-[1.75rem] border border-white/10 bg-white/10 p-6 shadow-xl backdrop-blur-2xl">
+              <p className="text-[10px] font-black uppercase tracking-widest text-primary-200 mb-2">Level</p>
+              <p className="text-3xl font-black text-slate-950 dark:text-white">{stats?.level || 1}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <StatCard title="Fitness Score" value={stats?.fitnessScore || 84} subtext="Keep improving" icon={FaChartLine} accentColor="text-primary-500" />
+        <StatCard title="Reward Points" value={stats?.totalPoints || 0} subtext="Earn more each session" icon={FaMedal} accentColor="text-amber-500" />
+        <StatCard title="Current Streak" value={`${stats?.attendanceStreak || 0}d`} subtext="Consistency count" icon={FaFireAlt} accentColor="text-secondary-500" />
+        <StatCard title="Training Level" value={stats?.level || 1} subtext="Member progress" icon={FaDumbbell} accentColor="text-primary-400" />
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+        <div className="lg:col-span-2 premium-card premium-card-hover p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+              <h3 className="text-2xl font-black text-slate-950 dark:text-white tracking-tight">Weekly Activity</h3>
+              <p className="font-tech text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.24em] mt-2">Calories burned estimate</p>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-black uppercase tracking-widest text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-200">
+              <FiCheckCircle /> On Track
+            </div>
+          </div>
+          <div className="h-[320px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#7B4DFF" stopOpacity={0.32} />
+                    <stop offset="95%" stopColor="#7B4DFF" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} opacity={0.05} />
-                <XAxis
-                  dataKey="name"
-                  stroke="#94a3b8"
-                  fontSize={10}
-                  fontWeight="900"
-                  tickLine={false}
-                  axisLine={false}
-                  dy={10}
-                  tick={{ fill: '#94a3b8', letterSpacing: '0.1em' }}
-                />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} opacity={0.16} />
+                <XAxis dataKey="name" stroke="#94a3b8" fontSize={10} fontWeight="900" tickLine={false} axisLine={false} dy={10} />
                 <YAxis hide />
-                <Tooltip
-                  cursor={{ stroke: '#8b5cf6', strokeWidth: 2, strokeDasharray: '5 5' }}
-                  contentStyle={{ backgroundColor: '#0a0a0b', border: '1px solid #1e293b', borderRadius: '24px', padding: '16px', boxShadow: '0 25px 50px -12px rgb(0 0 0 / 0.5)' }}
-                  itemStyle={{ color: '#fff', fontSize: '14px', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '0.1em' }}
-                />
-                <Area
-                  type="monotone"
-                  dataKey="val"
-                  stroke="#8b5cf6"
-                  strokeWidth={6}
-                  fillOpacity={1}
-                  fill="url(#chartGrad)"
-                  animationDuration={2500}
-                />
+                <Tooltip contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '12px', boxShadow: '0 18px 45px rgba(50, 38, 99, 0.12)' }} />
+                <Area type="monotone" dataKey="val" stroke="#7B4DFF" strokeWidth={5} fillOpacity={1} fill="url(#chartGrad)" animationDuration={1800} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-premium flex flex-col h-full">
-          <h3 className="text-xl font-black text-slate-900 dark:text-white mb-10 uppercase tracking-tighter italic">Bio-Biometrics</h3>
-          <div className="flex-1 space-y-12">
+        <div className="premium-card premium-card-hover p-6 sm:p-8">
+          <h3 className="text-2xl font-black text-slate-950 dark:text-white mb-6 tracking-tight">Body Snapshot</h3>
+          <div className="space-y-6">
             <div>
-              <div className="flex justify-between items-end mb-4">
-                <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">BMI Architecture</p>
-                <p className="text-2xl sm:text-3xl font-black text-primary-500 tabular-nums">{stats?.bmi || '22.4'}</p>
+              <div className="flex justify-between items-end mb-3">
+                <p className="text-xs font-black text-slate-400 dark:text-slate-300 uppercase tracking-widest">BMI</p>
+                <p className="text-3xl font-black text-primary-500 tabular-nums">{stats?.bmi || '22.4'}</p>
               </div>
-              <div className="h-3 bg-slate-100 dark:bg-slate-900 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800">
-                <div className="h-full bg-primary-600 transition-all duration-1500 shadow-glow" style={{ width: `${Math.min((stats?.bmi || 22.4) * 2.5, 100)}%` }} />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-6">
-              <div className="p-6 bg-slate-50 dark:bg-slate-900/50 rounded-3xl border border-slate-100 dark:border-slate-800/50 shadow-inner">
-                <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3 italic">Mass</p>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tabular-nums">{stats?.weight || '78'}<span className="text-xs ml-1 opacity-40 uppercase font-bold">kg</span></p>
-              </div>
-              <div className="p-6 bg-slate-50 dark:bg-slate-900/50 rounded-3xl border border-slate-100 dark:border-slate-800/50 shadow-inner">
-                <p className="text-xs font-black text-secondary-500 uppercase tracking-widest mb-3 italic">Cycles</p>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tabular-nums">{stats?.completedWorkouts || 12}</p>
+              <div className="h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200 dark:bg-emerald-950 dark:border-emerald-800">
+                <div className="h-full bg-primary-500 transition-all duration-1500 shadow-glow" style={{ width: `${Math.min((stats?.bmi || 22.4) * 2.5, 100)}%` }} />
               </div>
             </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-5 bg-white/70 rounded-2xl border border-white shadow-sm dark:bg-slate-900/80 dark:border-slate-700">
+                <p className="text-xs font-black text-slate-400 dark:text-slate-300 uppercase tracking-widest mb-2">Weight</p>
+                <p className="text-2xl font-black text-slate-950 dark:text-white">{stats?.weight || '78'}<span className="text-xs ml-1 opacity-50">kg</span></p>
+              </div>
+              <div className="p-5 bg-white/70 rounded-2xl border border-white shadow-sm dark:bg-slate-900/80 dark:border-slate-700">
+                <p className="text-xs font-black text-slate-400 dark:text-slate-300 uppercase tracking-widest mb-2">Done</p>
+                <p className="text-2xl font-black text-slate-950 dark:text-white">{stats?.completedWorkouts || 12}</p>
+              </div>
+            </div>
+            <Link to="/profile" className="btn-primary w-full py-4 rounded-2xl shadow-glow">Update Profile</Link>
           </div>
-          <button className="btn-primary w-[90%] sm:w-full mx-auto block sm:mx-0 py-3 sm:py-5 mt-8 sm:mt-12 rounded-xl sm:rounded-[1.5rem] shadow-glow uppercase tracking-[0.2em] sm:tracking-[0.3em] font-black text-[10px] sm:text-xs">
-            Comprehensive System Audit
-          </button>
         </div>
       </div>
 
-      {/* Navigation Engine */}
-      <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-6">Launch Modules</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[
-          { label: 'Workout Protocols', desc: 'Execute training cycles', path: '/workouts', icon: '🧬', color: 'primary' },
-          { label: 'Nutrition Engine', desc: 'Manage nutrient intake', path: '/diet', icon: '⚡', color: 'secondary' },
-          { label: 'Athlete Identity', desc: 'Sync bio-metrics', path: '/profile', icon: '🧠', color: 'primary' },
-          { label: 'Theory Repository', desc: 'Master form & science', path: '/exercises', icon: '📡', color: 'secondary' },
-        ].map((mod, i) => (
-          <button
-            key={i}
-            onClick={() => window.location.href = mod.path}
-            className="group p-8 bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-[2.5rem] hover:border-primary-500/50 transition-all text-left shadow-premium hover:shadow-glow"
-          >
-            <div className={`w-14 h-14 bg-slate-50 dark:bg-slate-900 rounded-[1.25rem] flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition-transform shadow-sm border border-slate-100 dark:border-slate-800 text-primary-500`}>
-              {mod.icon}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+        <section className="lg:col-span-2 premium-card premium-card-hover p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-4 mb-7">
+            <div>
+              <h3 className="text-2xl font-black text-slate-950 dark:text-white tracking-tight">Today&apos;s Game Plan</h3>
+              <p className="font-tech text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.24em] mt-2">Training, food, and recovery schedule</p>
             </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="block font-black text-slate-900 dark:text-white text-base uppercase tracking-widest">{mod.label}</span>
-                <span className="text-xs font-black text-slate-400 uppercase mt-2 block tracking-widest opacity-80">{mod.desc}</span>
+            <FiCalendar className="text-primary-500" size={24} />
+          </div>
+
+          <div className="space-y-4">
+            {todayPlan.map((item) => (
+              <div key={item.title} className="flex items-center gap-4 rounded-2xl border border-white/80 bg-white/70 p-4 shadow-sm backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-emerald-100 hover:shadow-premium dark:border-slate-700/70 dark:bg-slate-800/70 dark:hover:border-primary-500/50">
+                <div className={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl border bg-gradient-to-br text-3xl shadow-sm ${item.color}`}>
+                  <span aria-hidden="true">{item.visual}</span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 flex flex-wrap items-center gap-2">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-400 flex items-center gap-2"><FiClock /> {item.time}</p>
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200">{item.category}</span>
+                  </div>
+                  <h4 className="text-base font-black text-slate-950 dark:text-white mt-1">{item.title}</h4>
+                  <p className="text-sm font-semibold text-slate-500 dark:text-slate-300">{item.detail}</p>
+                </div>
+                <FiChevronRight className="text-slate-300 dark:text-slate-600" />
               </div>
-              <FiChevronRight className="text-slate-300 group-hover:text-primary-500 transition-colors" size={20} />
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-gradient-to-br from-secondary-50 via-white to-primary-50 border border-white rounded-[2rem] p-6 sm:p-8 shadow-luxury overflow-hidden relative dark:border-slate-700/50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-950">
+          <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-secondary-300/30 blur-3xl" />
+          <div className="relative">
+            <div className="inline-flex rounded-full border border-secondary-100 bg-white/70 px-4 py-2 text-[10px] font-black uppercase tracking-widest text-secondary-600 mb-6 dark:bg-slate-800/50 dark:border-slate-700 dark:text-teal-300">Weekly Focus</div>
+            <h3 className="text-2xl font-black text-slate-950 dark:text-white mb-3">7-Day Challenge</h3>
+            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              Complete 3 workouts, hit your diet checklist 5 times, and update your profile stats this week.
+            </p>
+            <div className="space-y-4">
+              {['3 workouts', '5 diet check-ins', '1 profile update'].map((goal, index) => (
+                <div key={goal}>
+                  <div className="flex justify-between text-xs font-black uppercase tracking-widest mb-2">
+                    <span className="text-slate-500 dark:text-slate-400">{goal}</span>
+                    <span className="text-primary-600">{index === 0 ? '67%' : index === 1 ? '40%' : '0%'}</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-white overflow-hidden border border-slate-100 dark:bg-slate-900 dark:border-slate-700">
+                    <div className="h-full rounded-full bg-gradient-to-r from-primary-500 to-secondary-500" style={{ width: index === 0 ? '67%' : index === 1 ? '40%' : '0%' }} />
+                  </div>
+                </div>
+              ))}
             </div>
-          </button>
-        ))}
+          </div>
+        </section>
       </div>
 
-      <Chatbot />
+      <section className="premium-card premium-card-hover p-6 sm:p-8 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
+          <div>
+            <h3 className="text-2xl font-black text-slate-950 dark:text-white tracking-tight">Weekly Training Split</h3>
+            <p className="font-tech text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-[0.24em] mt-2">A simple rhythm for consistent progress</p>
+          </div>
+          <Link to="/workouts" className="text-xs font-black uppercase tracking-widest text-primary-500 hover:text-primary-600 inline-flex items-center gap-2">Edit Plan <FiChevronRight /></Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          {weeklySplit.map((item) => (
+            <div key={item.day} className={`rounded-2xl border p-4 text-center transition-all ${item.active ? 'border-primary-200 bg-primary-500 text-white shadow-glow' : 'border-white bg-white/70 text-slate-500 shadow-sm dark:border-slate-700/70 dark:bg-slate-800/70 dark:text-slate-300'}`}>
+              <p className="text-xs font-black uppercase tracking-widest">{item.day}</p>
+              <p className="text-sm font-black mt-2 uppercase">{item.focus}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <h3 className="font-tech text-xs font-black text-slate-400 dark:text-slate-400 uppercase tracking-[0.3em] mb-5">Quick Actions</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {quickActions.map((action) => (
+          <Link key={action.path} to={action.path} className="group premium-card premium-card-hover p-6 text-left">
+            <div className="w-12 h-12 bg-gradient-to-br from-white to-primary-50 rounded-2xl flex items-center justify-center mb-6 border border-primary-100 text-primary-500 group-hover:scale-110 group-hover:shadow-glow transition-transform dark:from-slate-800 dark:to-slate-900 dark:border-slate-700">
+              <action.icon size={22} />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="block font-black text-slate-950 dark:text-white text-sm uppercase tracking-widest">{action.label}</span>
+                  <span className="text-xs font-bold text-slate-400 dark:text-slate-400 mt-2 block leading-relaxed">{action.desc}</span>
+              </div>
+              <FiChevronRight className="text-slate-300 group-hover:text-primary-500 transition-colors flex-shrink-0" size={20} />
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

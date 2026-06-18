@@ -1,12 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-if (!BASE_URL) {
-  throw new Error('CRITICAL: VITE_API_BASE_URL is missing. Application cannot start.');
-}
-
-// 🔥 FIX: remove trailing slash if present
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 const API_URL = `${BASE_URL.replace(/\/$/, '')}/api`;
 
 export { BASE_URL };
@@ -26,5 +20,22 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const requestUrl = error.config?.url || '';
+    const isAuthRequest = requestUrl.includes('/auth/');
+
+    if (status === 401 && !isAuthRequest) {
+      localStorage.removeItem('accessToken');
+      localStorage.removeItem('user');
+      window.dispatchEvent(new Event('gymverse:session-expired'));
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export default api;

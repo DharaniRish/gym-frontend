@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { FaCheckCircle, FaRegCircle } from 'react-icons/fa';
-import { FiUsers, FiCpu } from 'react-icons/fi';
+import { FaCheckCircle, FaRegCircle, FaUserGraduate } from 'react-icons/fa';
 import AiCoachModal from './AiCoachModal';
 
 const ExerciseList = ({ exercises, completedExercises = [], onToggleComplete }) => {
@@ -54,7 +53,8 @@ const ExerciseList = ({ exercises, completedExercises = [], onToggleComplete }) 
                     }}
                     className="inline-flex items-center gap-1.5 mt-3 text-xs font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-900/20 dark:hover:bg-indigo-900/30 px-3 py-1.5 rounded-lg transition-colors border border-indigo-100 dark:border-indigo-900/30"
                   >
-                    <FiCpu size={12} /> Ask AI Coach
+                    <FaUserGraduate size={13} />
+                    Ask Form Coach
                   </button>
                 </div>
 

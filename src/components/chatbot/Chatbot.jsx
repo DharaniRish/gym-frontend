@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { FiMessageSquare, FiX, FiSend, FiMinimize2 } from 'react-icons/fi';
+import { FiX, FiSend, FiMinimize2 } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Chatbot = () => {
   const { user } = useAuth();
   const [isOpen, setIsOpen] = React.useState(false);
   const [messages, setMessages] = React.useState([
-    { text: "Hello! I'm your GymVerse AI assistant. How can I help you today?", isBot: true },
+    { text: "Hello! I'm your GymVerse fitness assistant. How can I help you today?", isBot: true },
   ]);
   const [input, setInput] = React.useState('');
   const [isTyping, setIsTyping] = React.useState(false);
@@ -124,7 +124,7 @@ const Chatbot = () => {
           : 'bg-indigo-600 hover:bg-indigo-700 text-white'
           }`}
       >
-        {isOpen ? <FiX size={24} /> : <FiMessageSquare size={24} className="group-hover:animate-pulse" />}
+        {isOpen ? <FiX size={24} /> : null}
       </button>
     </div>
   );

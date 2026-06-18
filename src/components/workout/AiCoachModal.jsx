@@ -2,6 +2,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX } from 'react-icons/fi';
+import { FaUserGraduate } from 'react-icons/fa';
 import AiCoach from './AiCoach';
 
 const AiCoachModal = ({ isOpen, onClose, exerciseName }) => {
@@ -39,9 +40,11 @@ const AiCoachModal = ({ isOpen, onClose, exerciseName }) => {
                 >
                     <div className="flex justify-between items-center p-5 md:p-6 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-[#111214]">
                         <div className="flex items-center gap-3">
-                            <span className="w-2 md:w-3 h-2 md:h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-500/15 text-primary-500 ring-1 ring-primary-400/30">
+                                <FaUserGraduate size={17} />
+                            </span>
                             <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
-                                AI Coach <span className="text-slate-400 font-normal ml-2 hidden sm:inline">| {exerciseName}</span>
+                                Form Coach <span className="text-slate-400 font-normal ml-2 hidden sm:inline">| {exerciseName}</span>
                             </h2>
                         </div>
                         <button

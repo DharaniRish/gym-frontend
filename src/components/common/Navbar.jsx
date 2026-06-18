@@ -1,7 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
-import { FiSun, FiMoon, FiLogOut, FiUser, FiMenu, FiX, FiZap } from 'react-icons/fi';
+import { FiActivity, FiLogOut, FiMenu, FiMoon, FiSun, FiUser, FiX } from 'react-icons/fi';
 import { useState } from 'react';
 
 const Navbar = () => {
@@ -11,6 +11,21 @@ const Navbar = () => {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const navItems = user
+    ? [
+        { label: 'Dashboard', to: '/dashboard' },
+        { label: 'Workouts', to: '/workouts' },
+        { label: 'Diet', to: '/diet' },
+        { label: 'Exercises', to: '/exercises' },
+        { label: 'Plans', to: '/plans' },
+      ]
+    : [
+        { label: 'Services', to: '/about' },
+        { label: 'Trainers', to: '/trainers' },
+        { label: 'Plans', to: '/plans' },
+        { label: 'Contact', to: '/contact' },
+      ];
+
   const handleLinkClick = () => {
     setMobileMenuOpen(false);
     setProfileMenuOpen(false);
@@ -18,140 +33,121 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/');
     setMobileMenuOpen(false);
+    navigate('/');
   };
 
+  const navLinkClass = ({ isActive }) =>
+    `rounded-full px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-all duration-300 ${
+      isActive
+        ? 'bg-primary-600 text-white shadow-glow'
+        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+    }`;
+
   return (
-    <nav className="sticky top-0 z-50 bg-white/70 dark:bg-[#0a0a0b]/70 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-3 md:gap-4 group">
-            <div className="w-10 h-10 md:w-12 md:h-12 bg-primary-600 rounded-[1.25rem] flex items-center justify-center text-white shadow-glow group-hover:rotate-[10deg] transition-all duration-500">
-              <FiZap className="w-5 h-5 md:w-6 md:h-6" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tighter uppercase leading-none">GYMVERSE</span>
-              <span className="text-[10px] md:text-xs font-black text-primary-500 uppercase tracking-[0.3em] leading-none mt-1">PRO SYSTEM</span>
+    <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#080808]/90 py-2 font-tech shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-14 items-center justify-between gap-5">
+          <Link to={user ? '/dashboard' : '/'} className="group flex items-center">
+            <div className="border-l-2 border-primary-400 pl-4">
+              <span className="block text-xl font-black leading-none tracking-tight text-white transition-colors group-hover:text-primary-100">GYMVERSE</span>
+              <span className="mt-1 block text-[10px] font-black uppercase tracking-[0.28em] text-primary-300">Elite Fitness</span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden items-center gap-3 lg:flex">
+            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1.5">
+              {navItems.map((item) => (
+                <NavLink key={item.to} to={item.to} className={navLinkClass}>
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-primary-500/50 hover:text-primary-300"
+              aria-label="Toggle theme"
+            >
+              {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </button>
+
             {user ? (
-              <>
-                <div className="flex items-center gap-6 text-sm font-black uppercase tracking-[0.2em] text-slate-400">
-                  <Link to="/dashboard" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Dashboard</Link>
-                  <Link to="/workouts" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Workouts</Link>
-                  <Link to="/diet" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Diet</Link>
-                  <Link to="/exercises" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Exercises</Link>
-                  <Link to="/plans" className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Plans</Link>
-                </div>
-
-                <div className="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
-
-                <div className="flex items-center gap-4">
-                  <button
-                    onClick={toggleTheme}
-                    className="p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
-                  >
-                    {darkMode ? <FiSun size={20} /> : <FiMoon size={20} />}
-                  </button>
-
-                  <div className="relative">
-                    <button
-                      onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                      className="flex items-center gap-3 p-1.5 pr-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-primary-500/50 transition-all bg-white dark:bg-slate-900 shadow-sm"
-                    >
-                      <div className="w-8 h-8 bg-primary-600 text-white rounded-lg flex items-center justify-center text-sm font-black shadow-glow">
-                        {user.name?.charAt(0).toUpperCase()}
-                      </div>
-                      <span className="text-sm font-black text-slate-700 dark:text-slate-200 uppercase tracking-widest truncate max-w-[120px]">
-                        {user.name}
-                      </span>
-                    </button>
-
-                    {profileMenuOpen && (
-                      <div className="absolute right-0 mt-5 w-64 bg-white dark:bg-[#111214] border border-slate-200 dark:border-slate-800 rounded-[2rem] shadow-premium py-4 z-50 animate-fade-in-up">
-                        <div className="px-6 py-4 mb-2 border-b border-slate-50 dark:border-slate-800/50">
-                          <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Authenticated User</p>
-                          <p className="text-sm font-black text-slate-900 dark:text-white uppercase truncate mt-1">{user.name}</p>
-                        </div>
-                        <Link to="/profile" onClick={handleLinkClick} className="flex items-center gap-4 px-6 py-3.5 text-sm font-black uppercase tracking-widest text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-all">
-                          <FiUser size={18} /> My Profile
-                        </Link>
-                        <div className="h-px bg-slate-100 dark:bg-slate-800/50 my-2 mx-6"></div>
-                        <button onClick={handleLogout} className="flex w-full items-center gap-4 px-6 py-3.5 text-sm font-black uppercase tracking-widest text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/10 transition-all">
-                          <FiLogOut size={18} /> Logout
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </>
-            ) : (
-              <>
+              <div className="relative">
                 <button
-                  onClick={toggleTheme}
-                  className="p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+                  type="button"
+                  onClick={() => setProfileMenuOpen(!profileMenuOpen)}
+                  className="flex items-center gap-3 rounded-full border border-white/10 bg-white/5 py-1.5 pl-1.5 pr-4 text-white transition-all hover:border-primary-500/50"
                 >
-                  {darkMode ? <FiSun size={20} /> : <FiMoon size={20} />}
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary-600 to-primary-400 text-sm font-black">
+                    {user.name?.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="max-w-[130px] truncate text-xs font-black uppercase tracking-widest">{user.name}</span>
                 </button>
-                <div className="flex items-center gap-6">
-                  <Link to="/login" className="text-sm font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                    Login
-                  </Link>
-                  <Link to="/register" className="btn-primary px-7 py-3 text-sm rounded-xl shadow-glow">
-                    Get Started
-                  </Link>
-                </div>
-              </>
+
+                {profileMenuOpen && (
+                  <div className="absolute right-0 mt-4 w-64 overflow-hidden rounded-3xl border border-white/10 bg-[#181818]/95 p-3 shadow-luxury backdrop-blur-2xl">
+                    <div className="border-b border-white/10 px-4 py-4">
+                      <p className="text-[10px] font-black uppercase tracking-widest text-primary-300">Signed in</p>
+                      <p className="mt-1 truncate text-sm font-black text-white">{user.email}</p>
+                    </div>
+                    <Link to="/profile" onClick={handleLinkClick} className="mt-2 flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold text-slate-200 hover:bg-white/10 hover:text-white">
+                      <FiUser /> Account
+                    </Link>
+                    <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-bold text-primary-300 hover:bg-primary-500/10">
+                      <FiLogOut /> Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <Link to="/login" className="rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-widest text-slate-200 hover:text-white">
+                  Login
+                </Link>
+                <Link to="/register" className="btn-primary rounded-full px-6 py-2.5">
+                  Join Now <FiActivity />
+                </Link>
+              </div>
             )}
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-4">
-            <button
-              onClick={toggleTheme}
-              className="p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              {darkMode ? <FiSun size={22} /> : <FiMoon size={22} />}
+          <div className="flex items-center gap-3 lg:hidden">
+            <button type="button" onClick={toggleTheme} className="rounded-full border border-white/10 bg-white/5 p-3 text-slate-200">
+              {darkMode ? <FiSun size={18} /> : <FiMoon size={18} />}
             </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900"
-            >
-              {mobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="rounded-full bg-primary-600 p-3 text-white shadow-glow">
+              {mobileMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white dark:bg-[#0a0a0b] border-t border-slate-200 dark:border-slate-800 px-8 py-12 space-y-8 shadow-premium animate-fade-in-up">
-          {user ? (
-            <div className="space-y-4">
-              <div className="px-8 py-6 bg-slate-50 dark:bg-slate-900/50 rounded-[2.5rem] mb-10 border border-slate-100 dark:border-slate-800">
-                <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-2">User Credentials</p>
-                <p className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">{user.name}</p>
-                <p className="text-sm text-slate-500 font-bold truncate mt-1">{user.email}</p>
-              </div>
-              <div className="grid grid-cols-1 gap-2">
-                <Link to="/dashboard" onClick={handleLinkClick} className="flex items-center gap-4 px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/50">Dashboard</Link>
-                <Link to="/workouts" onClick={handleLinkClick} className="flex items-center gap-4 px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/50">Workouts</Link>
-                <Link to="/diet" onClick={handleLinkClick} className="flex items-center gap-4 px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/50">Diet</Link>
-                <Link to="/exercises" onClick={handleLinkClick} className="flex items-center gap-4 px-8 py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-900/50">Exercises</Link>
-                <button onClick={handleLogout} className="flex items-center gap-4 w-full text-left px-8 py-6 rounded-2xl font-black text-xs uppercase tracking-[0.2em] text-amber-600 bg-amber-50 dark:bg-amber-900/10 mt-6 shadow-sm">Logout</button>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6">
-              <Link to="/login" onClick={handleLinkClick} className="w-full text-center px-8 py-5 rounded-2xl border border-slate-200 dark:border-slate-800 font-black text-sm uppercase tracking-[0.2em] text-slate-900 dark:text-white">Login</Link>
-              <Link to="/register" onClick={handleLinkClick} className="w-full text-center px-8 py-6 rounded-2xl bg-primary-600 text-white font-black text-sm uppercase tracking-[0.2em] shadow-glow">Create Account</Link>
-            </div>
-          )}
+        <div className="border-t border-white/10 bg-[#080808]/95 px-5 py-6 shadow-luxury lg:hidden">
+          <div className="grid gap-2">
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} onClick={handleLinkClick} className={navLinkClass}>
+                {item.label}
+              </NavLink>
+            ))}
+            {user && (
+              <Link to="/profile" onClick={handleLinkClick} className="rounded-full px-4 py-3 text-[11px] font-black uppercase tracking-[0.16em] text-slate-300">
+                Account
+              </Link>
+            )}
+          </div>
+          <div className="mt-5 grid gap-3">
+            {user ? (
+              <button onClick={handleLogout} className="btn-secondary justify-center rounded-full">Logout</button>
+            ) : (
+              <>
+                <Link to="/login" onClick={handleLinkClick} className="btn-secondary justify-center rounded-full">Login</Link>
+                <Link to="/register" onClick={handleLinkClick} className="btn-primary justify-center rounded-full">Start Training</Link>
+              </>
+            )}
+          </div>
         </div>
       )}
     </nav>

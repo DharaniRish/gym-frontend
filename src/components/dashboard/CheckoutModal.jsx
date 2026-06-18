@@ -39,29 +39,29 @@ const CheckoutModal = ({ plan, isOpen, onClose, onSuccess }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-slide-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-950/40 backdrop-blur-sm animate-fade-in">
+            <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-slide-up">
                 {/* Header */}
-                <div className="relative p-6 border-b dark:border-gray-700">
+                <div className="relative p-6 border-b border-slate-100 bg-gradient-to-br from-white to-primary-50">
                     <button
                         onClick={onClose}
                         className="absolute right-4 top-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
                     >
                         <FiX className="w-6 h-6" />
                     </button>
-                    <h2 className="text-2xl font-black text-gray-900 dark:text-gray-100">Checkout</h2>
+                    <h2 className="text-2xl font-black text-gray-900">Checkout</h2>
                     <p className="text-gray-500 text-sm mt-1">Complete your subscription for {plan.name}</p>
                 </div>
 
                 <div className="p-6">
                     {/* Plan Summary */}
-                    <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4 mb-6 flex justify-between items-center">
+                    <div className="bg-gradient-to-br from-primary-50 to-secondary-50 border border-white rounded-xl p-4 mb-6 flex justify-between items-center">
                         <div>
                             <p className="text-sm text-gray-500">Plan Total</p>
                             <p className="text-2xl font-black text-primary-600">${plan.price}</p>
                         </div>
                         <div className="text-right">
-                            <p className="text-sm font-bold text-gray-900 dark:text-gray-100">{plan.duration} Month Access</p>
+                            <p className="text-sm font-bold text-gray-900">{plan.duration} Month Access</p>
                             <p className="text-xs text-gray-500 italic">One-time payment</p>
                         </div>
                     </div>
@@ -162,7 +162,7 @@ const CheckoutModal = ({ plan, isOpen, onClose, onSuccess }) => {
                                 )}
                             </button>
                             <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-400 font-bold uppercase tracking-widest">
-                                <FiLock className="w-3 h-3" /> Encrypted & Secure Payment
+                                Encrypted & Secure Payment
                             </div>
                         </div>
                     </form>

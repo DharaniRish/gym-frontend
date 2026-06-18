@@ -58,14 +58,14 @@ const PlanManager = () => {
         <div className="space-y-6">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-8">
                 <div>
-                    <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Sub-Subscription <span className="text-primary-500">Architecture.</span></h2>
-                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest mt-2 leading-relaxed">System-wide fiscal tier configuration and lifecycle protocols.</p>
+                    <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Membership <span className="text-primary-500">Plans.</span></h2>
+                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest mt-2 leading-relaxed">Create clear training tiers, pricing, and benefits for members.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(!showForm)}
                     className="btn-primary flex items-center gap-4 px-8 py-5 rounded-2xl shadow-glow"
                 >
-                    <FiPlus size={20} /> Initialize New Tier
+                    <FiPlus size={20} /> Add New Plan
                 </button>
             </div>
 
@@ -75,29 +75,29 @@ const PlanManager = () => {
                     <form onSubmit={handleSubmit} className="space-y-10">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Tier Designation</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Plan Name</label>
                                 <input
                                     type="text"
                                     required
-                                    placeholder="SYNCHRONIZE DESIGNATION..."
+                                    placeholder="Pro Strength"
                                     className="input-field py-4"
                                     value={formData.name}
                                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Fiscal Valuation (USD)</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Price (USD)</label>
                                 <input
                                     type="number"
                                     required
-                                    placeholder="VALUATION..."
+                                    placeholder="89"
                                     className="input-field py-4"
                                     value={formData.price}
                                     onChange={e => setFormData({ ...formData, price: e.target.value })}
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Cycle Interval (Months)</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Duration (Months)</label>
                                 <input
                                     type="number"
                                     required
@@ -108,10 +108,10 @@ const PlanManager = () => {
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Operational Utility Set (CSV)</label>
+                                <label className="block text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-4 italic">Benefits (CSV)</label>
                                 <input
                                     type="text"
-                                    placeholder="UTILITY 01, UTILITY 02..."
+                                    placeholder="Personal training, Diet review, Progress checks"
                                     className="input-field py-4"
                                     value={formData.features}
                                     onChange={e => setFormData({ ...formData, features: e.target.value })}
@@ -124,10 +124,10 @@ const PlanManager = () => {
                                 onClick={() => setShowForm(false)}
                                 className="px-8 py-4 text-xs font-black text-slate-400 uppercase tracking-widest hover:text-slate-600 dark:hover:text-white transition-colors"
                             >
-                                Terminate Initialization
+                                Cancel
                             </button>
                             <button type="submit" className="btn-primary px-12 py-4 rounded-xl shadow-glow">
-                                Commit Tier Synchronization
+                                Save Plan
                             </button>
                         </div>
                     </form>
@@ -142,13 +142,13 @@ const PlanManager = () => {
                                 <div className="flex items-center gap-4 mb-4">
                                     <h3 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">{plan.name}</h3>
                                     <span className={`px-3 py-1 rounded-lg text-xs font-black uppercase tracking-[0.2em] border ${plan.isActive ? 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-900/10 dark:text-emerald-400 dark:border-emerald-800/50' : 'bg-slate-100 text-slate-500 border-slate-200'}`}>
-                                        {plan.isActive ? 'ACTIVE::SYNC' : 'ARCHIVED'}
+                                        {plan.isActive ? 'ACTIVE' : 'ARCHIVED'}
                                     </span>
                                 </div>
                                 <p className="text-5xl font-black flex items-end text-slate-900 dark:text-white tracking-tighter tabular-nums">
                                     <span className="text-xl font-black text-primary-500 mr-1.5">$</span>
                                     {plan.price}
-                                    <span className="text-xs text-slate-400 font-black ml-3 uppercase tracking-[0.2em] mb-2 opacity-60">/ {plan.duration} CYCLES</span>
+                                    <span className="text-xs text-slate-400 font-black ml-3 uppercase tracking-[0.2em] mb-2 opacity-60">/ {plan.duration} mo</span>
                                 </p>
                             </div>
                             <button
@@ -160,7 +160,7 @@ const PlanManager = () => {
                             </button>
                         </div>
                         <div className="mt-10 pt-10 border-t border-slate-100 dark:border-slate-800/50">
-                            <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-8 italic">Operational Utilities</p>
+                            <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-8 italic">Plan Benefits</p>
                             <ul className="space-y-6">
                                 {plan.features.map((f, i) => (
                                     <li key={i} className="flex items-center gap-5 text-sm font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">

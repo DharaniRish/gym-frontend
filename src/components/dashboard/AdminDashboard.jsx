@@ -100,7 +100,7 @@ const AdminDashboard = () => {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0b]">
+    <div className="min-h-screen bg-slate-50 dark:bg-emerald-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
         {/* Header */}
@@ -350,7 +350,7 @@ const AdminDashboard = () => {
                   <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Features (one per line)</label>
                   <textarea
                     rows={4}
-                    placeholder="AI Workout Plans\nCustom Diet Tracking\nPriority Support"
+                    placeholder="Personal Workout Plans\nCustom Diet Tracking\nPriority Support"
                     value={newPlan.features}
                     onChange={e => setNewPlan({ ...newPlan, features: e.target.value })}
                     className="w-full px-5 py-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary-500/20 resize-none"

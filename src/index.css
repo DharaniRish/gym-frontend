@@ -14,12 +14,34 @@
     font-size: clamp(14px, 0.25vw + 13.5px, 16px);
     /* Overall website zoom optimized for professional look */
     zoom: 0.8;
+    background: #080808;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark {
+    background: #080808;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#0a0a0b] dark:text-slate-50 antialiased selection:bg-primary-500/30 font-sans;
+    @apply bg-slate-950 text-slate-100 antialiased selection:bg-primary-500/30 font-sans;
+    background:
+      radial-gradient(circle at 14% -8%, rgba(139, 92, 246, 0.20), transparent 34rem),
+      radial-gradient(circle at 92% 8%, rgba(99, 102, 241, 0.10), transparent 28rem),
+      linear-gradient(180deg, #080808 0%, #111111 44%, #080808 100%);
     font-size: 1rem;
-    /* Base size scales via html clamp above */
+    transition: background 220ms ease, color 220ms ease;
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(circle at 14% -8%, rgba(139, 92, 246, 0.20), transparent 34rem),
+      radial-gradient(circle at 92% 8%, rgba(99, 102, 241, 0.10), transparent 28rem),
+      linear-gradient(180deg, #080808 0%, #111111 48%, #080808 100%);
+  }
+
+  #root {
+    min-height: 100vh;
+    background: transparent;
   }
 
   h1,
@@ -28,13 +50,13 @@
   h4,
   h5,
   h6 {
-    @apply font-black tracking-tighter text-slate-900 dark:text-white uppercase leading-tight;
+    @apply font-black tracking-tight text-white leading-tight;
   }
 
   h1 {
     /* Reduced scaling: 1.75rem -> 2.75rem (Was 3.5rem) */
     font-size: clamp(1.75rem, 3vw + 1rem, 2.75rem);
-    @apply leading-[1.2] md:leading-[1.1] text-slate-900 dark:text-white;
+    @apply leading-[1.2] md:leading-[1.1] text-white;
   }
 
   h2 {
@@ -54,7 +76,7 @@
   }
 
   p {
-    @apply leading-relaxed text-slate-700 dark:text-slate-300 text-sm md:text-base font-normal;
+    @apply leading-relaxed text-slate-300 text-sm md:text-base font-normal;
   }
 }
 
@@ -63,30 +85,29 @@
 
   /* --- Buttons (Premium Enterprise Style) --- */
   .btn-primary {
-    @apply inline-flex items-center justify-center px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 bg-indigo-600 rounded-xl hover:bg-indigo-700 hover:shadow-lg disabled:opacity-50 shadow-md active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-black uppercase tracking-wider text-white transition-all duration-300 bg-gradient-to-r from-primary-600 to-primary-500 rounded-xl hover:from-primary-500 hover:to-primary-600 hover:shadow-glow hover:-translate-y-0.5 disabled:opacity-50 shadow-md active:scale-[0.98];
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-slate-700 transition-all duration-300 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-900 dark:bg-[#111214] dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white shadow-premium active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-white transition-all duration-300 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-primary-500/50 hover:text-primary-100 shadow-premium active:scale-[0.98];
   }
 
-  /* REPLACE RED WITH AMBER/INDIGO FOR WARNINGS */
   .btn-danger {
-    @apply inline-flex items-center justify-center px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-amber-600 transition-all duration-300 bg-amber-50 border border-amber-100 rounded-2xl hover:bg-amber-100 dark:bg-amber-900/10 dark:border-amber-900/20 shadow-premium active:scale-[0.98];
+    @apply inline-flex items-center justify-center px-8 py-4 text-xs font-black uppercase tracking-[0.2em] text-primary-200 transition-all duration-300 bg-primary-950/60 border border-primary-500/30 rounded-2xl hover:bg-primary-900/50 shadow-premium active:scale-[0.98];
   }
 
   /* --- Unified Card System --- */
   .card {
-    @apply p-6 sm:p-8 md:p-10 bg-white border border-slate-200/50 shadow-premium rounded-[2rem] sm:rounded-[2.5rem] dark:bg-[#111214] dark:border-slate-800/50 transition-all duration-500;
+    @apply p-6 sm:p-8 md:p-10 bg-slate-900/80 border border-white/10 shadow-premium rounded-[2rem] sm:rounded-[2.5rem] transition-all duration-500 backdrop-blur-xl;
   }
 
   .card-premium {
-    @apply card hover:shadow-premium-hover hover:border-slate-300 dark:hover:border-slate-700 hover:-translate-y-1;
+    @apply card hover:shadow-premium-hover hover:border-slate-300 dark:hover:border-slate-600 hover:-translate-y-1;
   }
 
   /* --- Registry Inputs --- */
   .input-field {
-    @apply w-full px-6 py-4 text-sm font-bold transition-all duration-300 border border-slate-200/60 rounded-2xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 focus:bg-white dark:bg-[#0a0a0b] dark:border-slate-800 dark:text-white dark:focus:bg-slate-900 placeholder-slate-400;
+    @apply w-full px-6 py-4 text-sm font-bold transition-all duration-300 border border-white/10 rounded-2xl bg-white/5 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 focus:bg-white/10 text-white placeholder-slate-500;
   }
 
   /* --- High-Fidelity Badges --- */
@@ -95,15 +116,15 @@
   }
 
   .badge-primary {
-    @apply bg-primary-50 text-primary-600 dark:bg-primary-900/20 dark:text-primary-400 border-primary-100 dark:border-primary-900/30;
+    @apply bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-300 border-primary-100 dark:border-primary-800/30;
   }
 
   .badge-success {
-    @apply bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30;
+    @apply bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300 border-emerald-100 dark:border-emerald-800/30;
   }
 
   .badge-warning {
-    @apply bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400 border-amber-100 dark:border-amber-900/30;
+    @apply bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300 border-amber-100 dark:border-amber-800/30;
   }
 
   /* --- Layout & Dividers --- */
@@ -119,7 +140,70 @@
   }
 
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-2xl border border-white/20 shadow-2xl dark:bg-[#111214]/80 dark:border-white/5;
+    @apply bg-white/10 backdrop-blur-2xl border border-white/10 shadow-2xl;
+  }
+
+  .font-tech {
+    font-family: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.025em;
+  }
+
+  .hero-serif {
+    font-family: "Times New Roman", Times, serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .premium-card {
+    @apply backdrop-blur-2xl border border-white/10 shadow-glass rounded-[2rem] dark:border-white/10 dark:shadow-glass;
+    background: rgba(24, 24, 24, 0.78);
+  }
+
+  .dark .premium-card {
+    background: rgba(24, 24, 24, 0.82);
+  }
+
+  .premium-card-hover {
+    @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-luxury hover:border-primary-500/50;
+  }
+
+  .ambient-dashboard {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ambient-dashboard::before,
+  .ambient-dashboard::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(72px);
+    pointer-events: none;
+  }
+
+  .ambient-dashboard::before {
+    width: 22rem;
+    height: 22rem;
+    top: 2rem;
+    right: -8rem;
+    background: rgba(123, 77, 255, 0.18);
+  }
+
+  .dark .ambient-dashboard::before {
+    background: rgba(123, 77, 255, 0.10);
+  }
+
+  .ambient-dashboard::after {
+    width: 18rem;
+    height: 18rem;
+    top: 28rem;
+    left: -8rem;
+    background: rgba(196, 181, 253, 0.22);
+  }
+
+  .dark .ambient-dashboard::after {
+    background: rgba(99, 102, 241, 0.10);
   }
 
   .animate-fade-in-up {
@@ -150,16 +234,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors;
+  @apply bg-slate-200 dark:bg-slate-700 rounded-full hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors;
 }
 
-/* ================= TOAST OVERRIDES (NO RED) ================= */
+/* ================= TOAST OVERRIDES ================= */
 .toast-success {
-  @apply !bg-[#0a0a0b] !text-white !border-slate-800 !rounded-2xl !shadow-2xl !font-bold !text-sm;
+  @apply !bg-emerald-700 !text-white !border-emerald-800 !rounded-2xl !shadow-2xl !font-bold !text-sm;
 }
 
 .toast-error {
-  @apply !bg-[#0a0a0b] !text-amber-500 !border-amber-900/30 !rounded-2xl !shadow-2xl !font-bold !text-sm;
+  @apply !bg-amber-600 !text-white !border-amber-700 !rounded-2xl !shadow-2xl !font-bold !text-sm;
 }
 
 /* ================= GLOBAL ADJUSTMENTS ================= */

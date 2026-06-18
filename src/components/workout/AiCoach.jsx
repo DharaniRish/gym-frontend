@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import api from '../../utils/api';
-import { FiCpu, FiAlertTriangle, FiCheckCircle, FiSend, FiUser, FiActivity } from 'react-icons/fi';
+import { FiAlertTriangle, FiCheckCircle, FiSend, FiUser, FiActivity } from 'react-icons/fi';
+import { FaUserGraduate } from 'react-icons/fa';
 
 const AiCoach = ({ exerciseName }) => {
     const [messages, setMessages] = useState([]);
@@ -16,7 +17,7 @@ const AiCoach = ({ exerciseName }) => {
                 const res = await api.post('/exercises/ask-ai', { exerciseName });
                 setMessages([{ role: 'ai', content: res.data }]);
             } catch (err) {
-                setError("EXPERIENCING CONNECTION ISSUES: UNABLE TO REACH AI COACH");
+                setError("EXPERIENCING CONNECTION ISSUES: UNABLE TO REACH FORM COACH");
             } finally {
                 setLoading(false);
             }
@@ -66,15 +67,13 @@ const AiCoach = ({ exerciseName }) => {
 
     return (
         <div className="flex flex-col h-full bg-white dark:bg-[#0a0a0b] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-premium font-sans">
-            {/* Neural Header */}
             <div className="px-8 py-5 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="relative">
-                        <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full absolute -top-0.5 -right-0.5 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-                        <FiCpu className="text-primary-500" size={24} />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary-500/20 bg-primary-500/15 text-primary-500 ring-1 ring-primary-400/25">
+                        <FaUserGraduate size={22} />
                     </div>
                     <div>
-                        <span className="block text-xs font-black text-slate-900 dark:text-white uppercase tracking-[0.2em]">Smart AI Coach</span>
+                        <span className="block text-xs font-black text-slate-900 dark:text-white uppercase tracking-[0.2em]">Form Coach</span>
                         <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Active and ready to help</span>
                     </div>
                 </div>
@@ -176,7 +175,6 @@ const AiCoach = ({ exerciseName }) => {
                 )}
             </div>
 
-            {/* Neural Entry (Input) */}
             <form onSubmit={handleSendMessage} className="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800">
                 <div className="relative flex items-center">
                     <input
